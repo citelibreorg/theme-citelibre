@@ -217,3 +217,15 @@
 [data-theme="dark"] .value p {
 	color: rgba(255, 255, 255, 0.7);
 }
+/** Forms steps **/
+/* neutral-100 and white stay light in dark mode: the current step panel, its question groups
+   and the summary actions bar get the dark surfaces of the theme instead */
+[data-bs-theme=dark] .step-current {
+	background-color: rgba(255, 255, 255, 0.04);
+}
+[data-bs-theme=dark] .step-current .step-content .step-group {
+	background-color: rgba(255, 255, 255, 0.06);
+}
+[data-bs-theme=dark] #summary-validate .summary-actions {
+	background-color: var(--lutece-ds-surface-page);
+}
