@@ -13,3 +13,10 @@ DELETE FROM core_datastore WHERE entity_key='portal.theme.site_property.Url.cguU
 INSERT INTO core_datastore VALUES ('portal.theme.site_property.Url.cguURL', '');
 DELETE FROM core_datastore WHERE entity_key='portal.theme.site_property.Url.dataURL';
 INSERT INTO core_datastore VALUES ('portal.theme.site_property.Url.dataURL', '');
+-- changeset theme-citelibre:init_db_theme_citelibre.sql-global-theme
+-- preconditions onFail:MARK_RAN onError:WARN
+-- comment: CiteLibre is the global theme of the site (the core initializes theme.globalThemeCode to lutece)
+DELETE FROM core_datastore WHERE entity_key='theme.globalThemeCode';
+INSERT INTO core_datastore VALUES ('theme.globalThemeCode', 'citelibre');
+DELETE FROM core_datastore WHERE entity_key='theme.globalThemeVersion';
+INSERT INTO core_datastore VALUES ('theme.globalThemeVersion', '2.0.0');
