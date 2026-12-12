@@ -40,8 +40,12 @@
 <#-- ---------------------------------- -->
 <#-- Theme Specific VARS                -->
 <#-- ---------------------------------- -->
-<#assign logoHeader>${dskey('portal.theme.site_property.menu.logo')!'${commonsSiteThemePath}images/logo.png'}</#assign>
-<#assign logoFooter>${dskey('portal.theme.site_property.layout.footer.logoFooter')!'${commonsSiteThemePath}images/logo.png'}</#assign>
+<#-- dskey returns 'DS Value Missing' (not null) for a missing key: fall back on a default logo then, and when the key is empty.
+     Header: the CiteLibre logo (the dark mode turns it white). Footer: the Lutece logo of the "- LUTECE" link of the core footer. -->
+<#assign logoHeaderDS = dskey('portal.theme.site_property.menu.logo')!''>
+<#assign logoHeader><#if logoHeaderDS?has_content && !logoHeaderDS?starts_with('DS Value')>${logoHeaderDS}<#else>images/logo-pack-dark.min.svg</#if></#assign>
+<#assign logoFooterDS = dskey('portal.theme.site_property.layout.footer.logoFooter')!''>
+<#assign logoFooter><#if logoFooterDS?has_content && !logoFooterDS?starts_with('DS Value')>${logoFooterDS}<#else>${commonsSiteThemePath}images/logo.png</#if></#assign>
 <#assign hasSearchMenu><#if !dskey('portal.theme.site_property.menu.search.checkbox')?starts_with('DS') &&  dskey('portal.theme.site_property.menu.search.checkbox') =='1'>true<#else>false</#if></#assign>
 <#assign footerLinkContact><#if dskey('portal.theme.site_property.Url.contactURL') !=''>${dskey('portal.theme.site_property.Url.contactURL')!'${urlMainSite}/contact'}</#if></#assign>
 <#assign footerLinkContactLabel><#if dskey('portal.theme.site_property.Url.contactURLLabel') !=''>${dskey('portal.theme.site_property.Url.contactURLLabel')!'${urlMainSite}/contact'}</#if></#assign>
