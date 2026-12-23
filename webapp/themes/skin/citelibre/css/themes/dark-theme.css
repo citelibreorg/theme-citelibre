@@ -71,6 +71,11 @@
 	fill: var(--lutece-ds-text)
 }
 
+/* line icons: only the stroke is drawn */
+[data-bs-theme=dark] svg[fill=none][stroke=currentColor] path {
+	fill: none
+}
+
 /* Menu */
 [data-bs-theme=dark] .navigation {
     background: var(--lutece-ds-surface-page);
