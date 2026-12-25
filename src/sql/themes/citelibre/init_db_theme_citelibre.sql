@@ -20,3 +20,8 @@ DELETE FROM core_datastore WHERE entity_key='theme.globalThemeCode';
 INSERT INTO core_datastore VALUES ('theme.globalThemeCode', 'citelibre');
 DELETE FROM core_datastore WHERE entity_key='theme.globalThemeVersion';
 INSERT INTO core_datastore VALUES ('theme.globalThemeVersion', '2.0.0');
+-- changeset theme-citelibre:init_db_theme_citelibre.sql-user-theme-switch
+-- preconditions onFail:MARK_RAN onError:WARN
+-- comment: the visitors can choose the light or dark mode (the core initializes the switch to 0)
+DELETE FROM core_datastore WHERE entity_key='portal.theme.site_property.menu.user.themes.switch.checkbox';
+INSERT INTO core_datastore VALUES ('portal.theme.site_property.menu.user.themes.switch.checkbox', '1');
