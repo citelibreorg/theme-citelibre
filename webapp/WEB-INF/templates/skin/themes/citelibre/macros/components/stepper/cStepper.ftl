@@ -13,7 +13,7 @@ Parameters:
 - a11StatusMsg (string, optional): Accessible status message for the active step. Default: ''.
 - class (string, optional): Additional CSS classes (use 'pie' for pie-chart style). Default: ''.
 - id (string, optional): HTML id attribute. Default: ''.
-- params (string, optional): Additional HTML attributes. Default: ''.
+- params (map, optional): additional HTML attributes as name/value pairs, e.g. {'aria-label': label}. Default: {}.
 
 Showcase:
 - desc: Stepper - @cStepper
@@ -34,13 +34,13 @@ Snippet:
     <@cStepper steps=mySteps haspicto=true title=true />
 
 -->
-<#macro cStepper steps=steps haspicto=false hasidx=true title=false titleLevel=3 showMore=false labelMore=i18n("portal.theme.labelShowMore") a11StatusMsg='' class='' id='' params='' deprecated...>
+<#macro cStepper steps=steps haspicto=false hasidx=true title=false titleLevel=3 showMore=false labelMore=i18n("portal.theme.labelShowMore") a11StatusMsg='' class='' id='' params={} deprecated...>
 <@deprecatedWarning args=deprecated />
 <ul class="steps">
     <#if steps?has_content>
 		<#assign nbSteps = steps?size >
     	<#list steps as step>
-			<li class="step <#if hasidx> list-idx</#if><#if class!=''> ${class}</#if>"<#if id!=''> id="${id}"</#if><#if params!=''> ${params}</#if> >
+			<li class="step <#if hasidx> list-idx</#if><#if class?has_content> ${class}</#if>"<@commonAttrs id=id params=params /> >
 			<#if hasidx><div class="step_num<#if step.status?? && step.status != ''> ${step.status}</#if>" >${step?index + 1}</div></#if>
 			<#if haspicto>
 				<figure class="p-3 mb-0" data-idx="${step?index + 1}">

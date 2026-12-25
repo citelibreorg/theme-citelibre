@@ -6,7 +6,7 @@ Description: Generates the main site footer with navigation links, social media 
 Parameters:
 - title (string, required): Name of the digital service displayed in the footer. Default: mainSite.
 - nested_pos (string, required): Position of nested content relative to the footer menu: 'before' or 'after'. Default: 'after'.
-- params (string, optional): Additional HTML attributes for the footer element. Default: ''.
+- params (map, optional): additional HTML attributes as name/value pairs, e.g. {'aria-label': label}. Default: {}.
 
 Showcase:
 - desc: "Pied de page principal - @cMainFooter"
@@ -26,17 +26,17 @@ Snippet:
     </@cMainFooter>
 
 -->
-<#macro cMainFooter title=mainSite nested_pos='after'  params='' deprecated...>
+<#macro cMainFooter title=mainSite nested_pos='after'  params={} deprecated...>
 <@deprecatedWarning args=deprecated />
 <#local logoAltDS=dskey('portal.theme.site_property.layout.footer.logoFooter.alt')! />
 <#if logoAltDS?has_content && !logoAltDS?starts_with('DS')><#local logoAlt=logoAltDS /><#else><#local logoAlt=mainSite /></#if>
 <#if !dskey('portal.theme.site_property.layout.footer.logoFooterUrl')?starts_with('DS') && dskey('portal.theme.site_property.layout.footer.logoFooterUrl') != ''><#local logoUrl = dskey('portal.theme.site_property.layout.footer.logoFooterUrl')><#else><#local logoUrl = urlMainSite></#if>
 <#if !dskey('portal.theme.site_property.menu.sidebarMenu.checkbox')?starts_with('DS') && dskey('portal.theme.site_property.menu.sidebarMenu.checkbox')?number == 1></div></div></#if>
-<footer role="contentinfo"<#if params !=''> ${params!}</#if>>
+<footer role="contentinfo"<@commonAttrs params=params />>
   <div class="container">
      <div class="foot__grid">
         <div>
-          <a href="${logoUrl}"><img alt="${logoAlt}" style="height:44px;margin-bottom:16px;filter:brightness(0) invert(1);" src="${logoFooter}" /></a>
+          <a href="${safeUrl(logoUrl)}"><img alt="${logoAlt}" style="height:44px;margin-bottom:16px;filter:brightness(0) invert(1);" src="${logoFooter}" /></a>
           <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.6;max-width:320px;">Des services numériques open-source pensés avec et pour les collectivités. Propulsé par Lutèce.</p>
         </div>
         <div><h3 class="h4">Packs</h3><ul class="footer-menu list-unstyled" aria-label="#i18n{portal.theme.footerInfo}" ><li><a>Service'EZ</a></li><li><a>Rendez-vous</a></li><li><a>Ident'EZ</a></li><li><a>Contact'EZ</a></li></ul></div>
